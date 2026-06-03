@@ -18,7 +18,7 @@ class PersistentCPU:
     def save_to_register(self, *parameters):
         self.registers.append(list(parameters))
         position = len(self.registers) - 1
-        print(f" Saved to position {position}.")
+        print(f" at position {position}")
         self._save_to_disk()
         self.print_all_registers()
         return position
@@ -28,10 +28,10 @@ class PersistentCPU:
             json.dump(self.registers, f, indent=4)
 
     def print_all_registers(self):
-        print("\n--- CURRENT REGISTER LIST ---")
+        print("\nRegister:")
         for index, data in enumerate(self.registers):
             print(f"Position {index}: {data}")
-        print("-----------------------------\n")
+        print("\n")
 
     def recall_register(self, position):
         if 0 <= position < len(self.registers):
