@@ -1,7 +1,7 @@
 import json
 import os
 
-class PersistentCPU:
+class register_system:
     def __init__(self, filename="cpu_memory.json"):
         self.filename = filename
         self.registers = self._load_from_disk()
@@ -38,6 +38,5 @@ class PersistentCPU:
             return self.registers[position]
         return f"Error: Position {position} is out of bounds."
 
-cpu = PersistentCPU()
-cpu.save_to_register("User_Alpha", 99, True)
-cpu.save_to_register("User_Beta", 45, False, "Admin")
+reg = register_system()
+reg.save_to_register("")
